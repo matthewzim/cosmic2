@@ -1,0 +1,11 @@
+{
+  "name": "cosmic-insignificance-therapy",
+  "version": "1.0.0",
+  "description": "A cinematic scroll journey from your doorstep to the edge of the observable universe.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 8000 .",
+    "dev": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

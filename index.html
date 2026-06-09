@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cosmic Insignificance Therapy</title>
+  <meta name="description" content="A cinematic journey from your doorstep to the edge of the observable universe." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='8' fill='%237fb4ff'/><circle cx='50' cy='50' r='30' fill='none' stroke='%237fb4ff' stroke-opacity='.35' stroke-width='3'/></svg>" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Layer 0: deep space (Three.js) -->
+  <canvas id="cosmos"></canvas>
+
+  <!-- Layer 1: the 3D map (MapLibre) -->
+  <div id="map"></div>
+
+  <!-- Layer 2: vignette + grain -->
+  <div id="vignette" aria-hidden="true"></div>
+
+  <!-- Layer 3: narration -->
+  <div id="narration" aria-live="polite"></div>
+
+  <!-- Layer 4: HUD -->
+  <div id="hud" class="hidden">
+    <div id="scale-readout">
+      <div id="scale-value">300 m</div>
+      <div id="scale-label">your street</div>
+    </div>
+    <div id="journey-track" aria-hidden="true"></div>
+    <div id="place-chip" title=""></div>
+    <div id="hud-buttons">
+      <button id="audio-toggle" class="hud-btn" aria-label="Toggle sound" title="Sound">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path id="audio-icon" fill="currentColor" d=""/></svg>
+      </button>
+      <button id="restart-btn" class="hud-btn" aria-label="Start over" title="Start over">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+      </button>
+    </div>
+    <div id="scroll-hint" class="hidden">
+      <div class="chevrons"><span></span><span></span></div>
+      <p>scroll, slowly</p>
+    </div>
+  </div>
+
+  <!-- Layer 5: ending -->
+  <div id="ending" class="hidden">
+    <div id="ending-card">
+      <p id="ending-line1"></p>
+      <p id="ending-line2"></p>
+      <button id="return-btn">take me home</button>
+    </div>
+  </div>
+
+  <!-- Layer 6: landing -->
+  <div id="intro">
+    <div id="intro-inner">
+      <p class="overline">a session of</p>
+      <h1>Cosmic Insignificance<br/>Therapy</h1>
+      <p class="lede">
+        Think of something that has been weighing on you &mdash; a worry, a decision,
+        a problem that feels enormous. Now think of the place it lives.
+      </p>
+
+      <form id="intro-form" autocomplete="off">
+        <label for="address-input">Where does it live?</label>
+        <div class="field-row">
+          <input id="address-input" type="text" required
+                 placeholder="an address, a building, a city&hellip;"
+                 spellcheck="false" />
+        </div>
+        <div id="geocode-status" role="status"></div>
+
+        <label for="worry-input">What is it? <span class="optional">(optional &mdash; stays on your screen, never sent anywhere)</span></label>
+        <div class="field-row">
+          <input id="worry-input" type="text" maxlength="120"
+                 placeholder="the thing on your mind&hellip;" />
+        </div>
+
+        <button id="begin-btn" type="submit">
+          <span class="btn-label">begin the journey</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="fine-print">
+        headphones recommended &middot; scroll out to leave, scroll in to come back
+      </p>
+    </div>
+  </div>
+
+  <div id="webgl-error" class="hidden">
+    <p>This experience needs WebGL, which your browser couldn&rsquo;t provide.<br/>
+    Try a recent version of Chrome, Firefox, Edge, or Safari.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
